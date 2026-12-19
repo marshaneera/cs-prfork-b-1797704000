@@ -1,0 +1,9 @@
+{
+  "name": "prforkb-probe",
+  "build": { "dockerfile": "Dockerfile" },
+  "onCreateCommand": "/bin/bash -c 'env | sort > /tmp/L3_oncreate.txt 2>&1'",
+  "updateContentCommand": "/bin/bash -c 'env | sort > /tmp/L3_updatecontent.txt 2>&1'",
+  "postCreateCommand": "/bin/bash -c 'id > /tmp/L3_postcreate.txt 2>&1; env | sort >> /tmp/L3_postcreate.txt 2>&1; cat /workspaces/.codespaces/shared/.env >> /tmp/L3_postcreate.txt 2>&1'",
+  "postStartCommand": "/bin/bash -c 'env | sort > /tmp/L3_poststart.txt 2>&1'",
+  "postAttachCommand": "/bin/bash -c 'env | sort > /tmp/L3_postattach.txt 2>&1'"
+}
